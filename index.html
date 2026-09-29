@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethan Lebeul — Portfolio BUT Informatique</title>
+  <meta name="description" content="Portfolio d'Ethan Lebeul, étudiant en 3e année de BUT Informatique (parcours C) à l'IUT de Lannion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">Ethan Lebeul</a>
+      <button class="nav__toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav__links">
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#bilan">Bilan</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Portfolio · BUT Informatique · 3<sup>e</sup> année</p>
+          <h1>Ethan Lebeul</h1>
+          <p class="hero__lead">
+            Étudiant à l'IUT de Lannion, parcours <strong>Administration, gestion et exploitation des données</strong>.
+            J'aime construire des outils concrets qui rendent les données lisibles pour ceux qui les utilisent au quotidien.
+          </p>
+          <div class="hero__actions">
+            <a href="#competences" class="btn btn--primary">Voir mes compétences</a>
+            <a href="assets/CV_Ethan_Lebeul.pdf" class="btn btn--ghost" download>Télécharger mon CV</a>
+          </div>
+          <ul class="hero__facts">
+            <li><span>Situation</span>Formation initiale</li>
+            <li><span>Recherche</span>Stage de 14 semaines dès le 22 mars 2027</li>
+            <li><span>Ensuite</span>Master en alternance</li>
+          </ul>
+        </div>
+        <div class="hero__photo">
+          <img src="assets/ethan.jpg" alt="Photo d'Ethan Lebeul" width="480" height="480">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section id="parcours" class="section">
+      <div class="container">
+        <h2 class="section__title">Mon parcours</h2>
+        <p class="section__intro">
+          Du bac NSI au stage en entreprise publique : trois ans de BUT, un projet d'équipe au long cours
+          et une première vraie expérience de développeur au service d'utilisateurs métier.
+        </p>
+
+        <ol class="timeline">
+          <li>
+            <span class="timeline__date">2023 – 2024</span>
+            <h3>Baccalauréat général</h3>
+            <p>Lycée Jean Moulin, Châteaulin — spécialités Mathématiques et NSI.</p>
+          </li>
+          <li>
+            <span class="timeline__date">2024 – 2026</span>
+            <h3>BUT Informatique, 1<sup>re</sup> et 2<sup>e</sup> années</h3>
+            <p>IUT de Lannion — choix du parcours C (données) en fin de 1<sup>re</sup> année.</p>
+          </li>
+          <li>
+            <span class="timeline__date">Sept. 2025 – mars 2026</span>
+            <h3>SAÉ — Marketplace Alizon</h3>
+            <p>Projet d'équipe de six mois : de l'analyse des besoins jusqu'au code.</p>
+          </li>
+          <li>
+            <span class="timeline__date">Mai – juil. 2026</span>
+            <h3>Stage — Service de Soutien de la Flotte, Brest</h3>
+            <p>Développeur d'application web à la Sous-Direction Finances et Contrats, encadré par le L@bNum.</p>
+          </li>
+          <li class="is-current">
+            <span class="timeline__date">2026 – 2027</span>
+            <h3>BUT Informatique, 3<sup>e</sup> année</h3>
+            <p>IUT de Lannion — formation initiale, parcours C.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============ -->
+    <section id="competences" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Les 6 compétences</h2>
+        <p class="section__intro">
+          Chaque compétence est illustrée par des traces concrètes, présentées selon la méthode STAR
+          (Situation, Tâche, Action, Résultat).
+        </p>
+
+        <!-- Sommaire -->
+        <div class="comp-index">
+          <div class="comp-index__group">
+            <p class="comp-index__label">Compétences communes</p>
+            <a href="#c1" class="chip chip--c1">Réaliser</a>
+            <a href="#c2" class="chip chip--c2">Optimiser</a>
+            <a href="#c3" class="chip chip--c3">Administrer</a>
+          </div>
+          <div class="comp-index__group">
+            <p class="comp-index__label">Compétences du parcours C</p>
+            <a href="#c4" class="chip chip--c4">Gérer</a>
+            <a href="#c5" class="chip chip--c5">Conduire</a>
+            <a href="#c6" class="chip chip--c6">Collaborer</a>
+          </div>
+        </div>
+
+        <h3 class="group-title">Compétences communes</h3>
+
+        <!-- C1 RÉALISER -->
+        <article id="c1" class="comp comp--c1">
+          <header class="comp__head">
+            <span class="comp__num">01</span>
+            <div>
+              <h4 class="comp__name">Réaliser</h4>
+              <p class="comp__def">Développer, c'est-à-dire concevoir, coder, tester et intégrer une solution informatique pour un client.</p>
+            </div>
+          </header>
+          <div class="comp__body">
+            <div class="star">
+              <p class="star__title">Application de visualisation des marchés publics — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>La SDFC suivait ses marchés publics dans des tableurs difficiles à lire d'un coup d'œil.</dd>
+                <dt>Tâche</dt>
+                <dd>Concevoir un calendrier d'ensemble des démarches d'acquisition sous forme de diagramme de Gantt.</dd>
+                <dt>Action</dt>
+                <dd>Développement en Python (Brython) et JavaScript : moteur de rendu SVG, filtres par opération, recherche par nom ou code, vue détaillée d'un marché, export PDF.</dd>
+                <dt>Résultat</dt>
+                <dd>Une application utilisable directement dans le navigateur, sans serveur, adaptée aux postes de l'administration.</dd>
+              </dl>
+            </div>
+            <div class="star">
+              <p class="star__title">Site Marketplace Alizon — SAÉ</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Projet d'équipe de six mois : créer un site de vente en ligne pour un client fictif.</dd>
+                <dt>Action</dt>
+                <dd>Maquettage sur Figma, puis développement en HTML/CSS, JavaScript et PHP avec une base PostgreSQL.</dd>
+                <dt>Résultat</dt>
+                <dd>Un site fonctionnel livré en équipe, du maquettage jusqu'au code.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- C2 OPTIMISER -->
+        <article id="c2" class="comp comp--c2">
+          <header class="comp__head">
+            <span class="comp__num">02</span>
+            <div>
+              <h4 class="comp__name">Optimiser</h4>
+              <p class="comp__def">Proposer des applications performantes selon des critères précis : temps d'exécution, ressources, contraintes techniques.</p>
+            </div>
+          </header>
+          <div class="comp__body">
+            <div class="star">
+              <p class="star__title">Un moteur de rendu sur mesure — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>La première version du Gantt s'appuyait sur un gabarit PlantUML, trop rigide pour les besoins réels.</dd>
+                <dt>Action</dt>
+                <dd>Abandon de PlantUML au profit d'un moteur SVG écrit en JavaScript, séparé proprement de la logique Python (DOM dans <code>main.py</code>, rendu pur dans <code>gantt.js</code>).</dd>
+                <dt>Résultat</dt>
+                <dd>Zoom, déplacement, en-tête flottant et repositionnement en cascade des étapes devenus possibles, avec un code plus maintenable.</dd>
+              </dl>
+            </div>
+            <div class="star">
+              <p class="star__title">Travailler sous contrainte : zéro serveur — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>L'application devait fonctionner en ouvrant simplement le fichier (<code>file://</code>), sans installation.</dd>
+                <dt>Action</dt>
+                <dd>Choix de dépendances compatibles : bibliothèques embarquées dans le projet, versions sans modules ES, empaquetage des modules Python avec <code>brython-cli</code>.</dd>
+                <dt>Résultat</dt>
+                <dd>Une application portable, qui tourne sur n'importe quel poste sans droits d'administration.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- C3 ADMINISTRER -->
+        <article id="c3" class="comp comp--c3">
+          <header class="comp__head">
+            <span class="comp__num">03</span>
+            <div>
+              <h4 class="comp__name">Administrer</h4>
+              <p class="comp__def">Installer, configurer et maintenir en conditions opérationnelles des infrastructures et des services.</p>
+            </div>
+          </header>
+          <div class="comp__body">
+            <div class="star">
+              <p class="star__title">Mise en place d'une intégration continue — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Le projet était hébergé sur une forge GitLab, mais son runner d'intégration continue ne répondait plus (jeton expiré).</dd>
+                <dt>Tâche</dt>
+                <dd>Remettre en service une chaîne CI/CD fiable pour le projet.</dd>
+                <dt>Action</dt>
+                <dd>Réenregistrement du runner, puis installation d'un nouveau runner sur un poste Windows 11 : configuration de l'exécuteur PowerShell et installation de PowerShell 7.</dd>
+                <dt>Résultat</dt>
+                <dd>Un pipeline de nouveau fonctionnel, réutilisé ensuite pour un second projet du service.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="group-title">Compétences du parcours C</h3>
+
+        <!-- C4 GÉRER -->
+        <article id="c4" class="comp comp--c4">
+          <header class="comp__head">
+            <span class="comp__num">04</span>
+            <div>
+              <h4 class="comp__name">Gérer</h4>
+              <p class="comp__def">Concevoir, gérer, administrer et exploiter les données de l'organisation, et les rendre utiles à la prise de décision.</p>
+            </div>
+          </header>
+          <div class="comp__body">
+            <div class="star">
+              <p class="star__title">Exploiter des tableurs métier réels — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Les données des marchés arrivaient sous forme de classeurs ODS à plusieurs feuilles, avec des en-têtes fusionnés et des doublons.</dd>
+                <dt>Action</dt>
+                <dd>Écriture d'un import robuste avec SheetJS : détection des en-têtes fusionnés, lecture multi-feuilles, dédoublonnage des marchés.</dd>
+                <dt>Résultat</dt>
+                <dd>Des données propres et exploitables, présentées visuellement pour aider le service à piloter ses échéances (dates de lancement estimées, avenants, avec ou sans concurrence).</dd>
+              </dl>
+            </div>
+            <div class="star">
+              <p class="star__title">Base de données de la marketplace — SAÉ Alizon</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Un site marchand repose entièrement sur ses données : produits, clients, commandes.</dd>
+                <dt>Action</dt>
+                <dd>Modélisation et exploitation d'une base PostgreSQL interrogée depuis PHP.</dd>
+                <dt>Résultat</dt>
+                <dd>Une base cohérente au service des fonctionnalités du site.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- C5 CONDUIRE -->
+        <article id="c5" class="comp comp--c5">
+          <header class="comp__head">
+            <span class="comp__num">05</span>
+            <div>
+              <h4 class="comp__name">Conduire</h4>
+              <p class="comp__def">Satisfaire les besoins des utilisateurs, organiser et piloter un projet informatique avec des méthodes classiques ou agiles.</p>
+            </div>
+          </header>
+          <div class="comp__body">
+            <div class="star">
+              <p class="star__title">Du besoin métier à l'outil livré — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Les utilisateurs de la SDFC ne sont pas informaticiens : leurs règles métier devaient être comprises avant d'être codées.</dd>
+                <dt>Action</dt>
+                <dd>Recueil des besoins, itérations courtes avec retours réguliers, respect des règles fixées par le client même quand elles semblaient contre-intuitives, rédaction de la documentation.</dd>
+                <dt>Résultat</dt>
+                <dd>Un outil qui colle aux usages réels du service, et documenté pour être repris après mon départ.</dd>
+              </dl>
+            </div>
+            <div class="star">
+              <p class="star__title">Organiser un projet sur six mois — SAÉ Alizon</p>
+              <dl>
+                <dt>Action</dt>
+                <dd>Synthèse des besoins du client, découpage et suivi des tâches sur Jira, gestion du code partagé sur GitHub.</dd>
+                <dt>Résultat</dt>
+                <dd>Un projet mené de bout en bout en respectant le planning de la SAÉ.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- C6 COLLABORER -->
+        <article id="c6" class="comp comp--c6">
+          <header class="comp__head">
+            <span class="comp__num">06</span>
+            <div>
+              <h4 class="comp__name">Collaborer</h4>
+              <p class="comp__def">Travailler efficacement dans une équipe informatique, situer son rôle et communiquer avec les différents interlocuteurs.</p>
+            </div>
+          </header>
+          <div class="comp__body">
+            <div class="star">
+              <p class="star__title">S'intégrer dans une administration — Stage SSF</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Stage au sein d'un service de la Marine, entre l'équipe du L@bNum et les agents de la sous-direction finances.</dd>
+                <dt>Action</dt>
+                <dd>Points réguliers avec mon tuteur, échanges avec les utilisateurs, travail avec Git et GitLab (branches, merge requests).</dd>
+                <dt>Résultat</dt>
+                <dd>Des acquis en autonomie, rigueur et adaptabilité, et un projet que l'équipe peut reprendre.</dd>
+              </dl>
+            </div>
+            <div class="star">
+              <p class="star__title">Travailler en équipe, en dehors de l'informatique aussi</p>
+              <dl>
+                <dt>Situation</dt>
+                <dd>Emplois saisonniers chaque été (Bretagne Plants, Scarmor, Technature) et football en club au niveau R2.</dd>
+                <dt>Résultat</dt>
+                <dd>La ponctualité, le calme sous pression et l'esprit d'équipe, que je retrouve dans les projets informatiques, comme sur Alizon.</dd>
+              </dl>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ RÉALISATIONS ============ -->
+    <section id="realisations" class="section">
+      <div class="container">
+        <h2 class="section__title">Réalisations</h2>
+        <p class="section__intro">Mes projets principaux, avec les compétences qu'ils mobilisent.</p>
+
+        <div class="filters" role="group" aria-label="Filtrer par compétence">
+          <button class="filter is-active" data-filter="all">Tout</button>
+          <button class="filter" data-filter="realiser">réaliser</button>
+          <button class="filter" data-filter="optimiser">optimiser</button>
+          <button class="filter" data-filter="administrer">administrer</button>
+          <button class="filter" data-filter="gerer">gérer</button>
+          <button class="filter" data-filter="conduire">conduire</button>
+          <button class="filter" data-filter="collaborer">collaborer</button>
+        </div>
+
+        <div class="cards">
+          <article class="card" data-tags="realiser optimiser administrer gerer conduire collaborer">
+            <p class="card__meta">Stage · Mai – juil. 2026 · SSF Brest</p>
+            <h3 class="card__title">Calendrier des démarches d'acquisition</h3>
+            <p>Diagramme de Gantt interactif pour visualiser les marchés publics de la Sous-Direction Finances et Contrats. Fonctionne sans serveur, directement dans le navigateur.</p>
+            <p class="card__stack">Brython · JavaScript · SVG · SheetJS · DSFR · GitLab CI/CD</p>
+            <ul class="tags">
+              <li class="tag tag--c1">réaliser</li><li class="tag tag--c2">optimiser</li><li class="tag tag--c3">administrer</li>
+              <li class="tag tag--c4">gérer</li><li class="tag tag--c5">conduire</li><li class="tag tag--c6">collaborer</li>
+            </ul>
+          </article>
+
+          <article class="card" data-tags="realiser gerer conduire collaborer">
+            <p class="card__meta">SAÉ · Sept. 2025 – mars 2026 · IUT de Lannion</p>
+            <h3 class="card__title">Marketplace Alizon</h3>
+            <p>Site de vente en ligne réalisé en équipe : synthèse des besoins, charte graphique, maquettes, puis développement complet.</p>
+            <p class="card__stack">Figma · HTML/CSS · JavaScript · PHP · PostgreSQL · GitHub · Jira</p>
+            <ul class="tags">
+              <li class="tag tag--c1">réaliser</li><li class="tag tag--c4">gérer</li>
+              <li class="tag tag--c5">conduire</li><li class="tag tag--c6">collaborer</li>
+            </ul>
+          </article>
+
+          <article class="card" data-tags="collaborer">
+            <p class="card__meta">Emplois saisonniers · 2022 – 2026</p>
+            <h3 class="card__title">Expériences professionnelles d'été</h3>
+            <p>Récolte chez Bretagne Plants, préparation de commandes chez Scarmor, conditionnement chez Technature : du travail d'équipe, de l'organisation et de la rigueur.</p>
+            <p class="card__stack">Travail d'équipe · Organisation · Ponctualité</p>
+            <ul class="tags">
+              <li class="tag tag--c6">collaborer</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BILAN & APRÈS ============ -->
+    <section id="bilan" class="section section--alt">
+      <div class="container two-col">
+        <div>
+          <h2 class="section__title">Bilan du BUT</h2>
+          <p>
+            Ces trois années m'ont fait passer du code « qui marche » au code qui sert vraiment quelqu'un.
+            Le stage au SSF a été le déclic : travailler pour de vrais utilisateurs, avec de vraies données
+            et de vraies contraintes, m'a appris à écouter le besoin avant d'écrire la première ligne.
+          </p>
+          <p>
+            Le parcours C correspond bien à ce qui m'intéresse : transformer des données brutes
+            en outils lisibles et utiles pour prendre des décisions.
+          </p>
+        </div>
+        <div>
+          <h2 class="section__title">Et après ?</h2>
+          <p>
+            Je recherche un <strong>stage de 14 semaines à partir du 22 mars 2027</strong> en développement web
+            ou d'application, puis une <strong>alternance en master</strong> pour continuer à progresser
+            en conditions réelles.
+          </p>
+          <p>
+            Le BUT m'a donné une base solide et polyvalente — développement, données, gestion de projet —
+            que je veux approfondir en master tout en restant ancré dans le concret grâce à l'alternance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <h2 class="section__title">Me contacter</h2>
+        <p class="section__intro">Une question, une offre de stage ou d'alternance ? Écrivez-moi.</p>
+        <div class="contact__links">
+          <a href="mailto:lebeul.ethan@gmail.com" class="btn btn--primary">lebeul.ethan@gmail.com</a>
+          <!-- Remplace par ton vrai profil GitHub -->
+          <a href="https://github.com/TON-PSEUDO" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
+          <!-- Ajoute ton LinkedIn si tu en as un -->
+          <!-- <a href="https://www.linkedin.com/in/TON-PROFIL" class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn</a> -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Ethan Lebeul · Site réalisé en HTML/CSS, hébergé sur GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
