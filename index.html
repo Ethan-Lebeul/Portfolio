@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ethan Lebeul — Portfolio BUT Informatique</title>
   <meta name="description" content="Portfolio d'Ethan Lebeul, étudiant en 3e année de BUT Informatique (parcours C) à l'IUT de Lannion.">
+  <meta name="theme-color" content="#fbfbf9">
+  <!-- Active les animations uniquement si le JavaScript tourne, et les coupe si script.js n'a pas pu se lancer -->
+  <script>
+    var root = document.documentElement;
+    root.classList.add('js');
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-anim');
+    window.addEventListener('load', function () {
+      if (!window.__portfolioReady) root.classList.add('no-anim', 'no-webgl');
+    });
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="nav__inner">
@@ -32,10 +44,15 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="eyebrow">Portfolio · BUT Informatique · 3<sup>e</sup> année</p>
           <h1>Ethan Lebeul</h1>
+          <p class="hero__typed">
+            <span class="hero__typed-label">Mes 6 compétences :</span>
+            <span class="typed" id="typed">réaliser · optimiser · administrer · gérer · conduire · collaborer</span><span class="caret" aria-hidden="true"></span>
+          </p>
           <p class="hero__lead">
             Étudiant à l'IUT de Lannion, parcours <strong>Administration, gestion et exploitation des données</strong>.
             J'aime construire des outils concrets qui rendent les données lisibles pour ceux qui les utilisent au quotidien.
@@ -46,15 +63,27 @@
           </div>
           <ul class="hero__facts">
             <li><span>Situation</span>Formation initiale</li>
-            <li><span>Parcours</span>A en 2<sup>e</sup> année, C en 3<sup>e</sup></li>
-            <li><span>Recherche</span>Alternance en master, rentrée 2027</li>
+            <li><span>Recherche</span>Stage de 14 semaines dès le 22 mars 2027</li>
+            <li><span>Ensuite</span>Master en alternance</li>
           </ul>
         </div>
-        <div class="hero__photo">
+        <div class="hero__photo" data-tilt="9">
+          <span class="photo__frame" aria-hidden="true"></span>
           <img src="assets/ethan.jpg" alt="Photo d'Ethan Lebeul" width="480" height="480">
+          <span class="photo__badge" aria-hidden="true">BUT 3 · Parcours C</span>
         </div>
       </div>
     </section>
+
+    <!-- ============ BANDEAU TECHNOS ============ -->
+    <div class="marquee" aria-label="Technologies et outils utilisés">
+      <ul class="marquee__track">
+        <li>Python (Brython)</li><li>JavaScript</li><li>SVG</li><li>SheetJS</li><li>DSFR</li><li>HTML / CSS</li><li>PHP</li><li>PostgreSQL</li><li>Figma</li><li>Git</li><li>GitLab CI/CD</li><li>PowerShell</li><li>Jira</li><li>GitHub</li>
+      </ul>
+      <ul class="marquee__track" aria-hidden="true">
+        <li>Python (Brython)</li><li>JavaScript</li><li>SVG</li><li>SheetJS</li><li>DSFR</li><li>HTML / CSS</li><li>PHP</li><li>PostgreSQL</li><li>Figma</li><li>Git</li><li>GitLab CI/CD</li><li>PowerShell</li><li>Jira</li><li>GitHub</li>
+      </ul>
+    </div>
 
     <!-- ============ PARCOURS ============ -->
     <section id="parcours" class="section">
@@ -74,7 +103,7 @@
           <li>
             <span class="timeline__date">2024 – 2026</span>
             <h3>BUT Informatique, 1<sup>re</sup> et 2<sup>e</sup> années</h3>
-            <p>IUT de Lannion — parcours A (réalisation d'applications) en 2<sup>e</sup> année.</p>
+            <p>IUT de Lannion — choix du parcours C (données) en fin de 1<sup>re</sup> année.</p>
           </li>
           <li>
             <span class="timeline__date">Sept. 2025 – mars 2026</span>
@@ -88,10 +117,8 @@
           </li>
           <li class="is-current">
             <span class="timeline__date">2026 – 2027</span>
-            <h3>BUT Informatique, 3<sup>e</sup> année — parcours C</h3>
-            <p>IUT de Lannion — en 3<sup>e</sup> année, le parcours A n'était ouvert qu'en alternance.
-            Faute d'entreprise, j'ai rejoint le parcours C (administration, gestion et exploitation des données)
-            en formation initiale.</p>
+            <h3>BUT Informatique, 3<sup>e</sup> année</h3>
+            <p>IUT de Lannion — formation initiale, parcours C.</p>
           </li>
         </ol>
       </div>
@@ -106,19 +133,40 @@
           (Situation, Tâche, Action, Résultat).
         </p>
 
-        <!-- Sommaire -->
-        <div class="comp-index">
-          <div class="comp-index__group">
-            <p class="comp-index__label">Compétences communes</p>
-            <a href="#c1" class="chip chip--c1">Réaliser</a>
-            <a href="#c2" class="chip chip--c2">Optimiser</a>
-            <a href="#c3" class="chip chip--c3">Administrer</a>
+        <!-- Constellation 3D + sommaire -->
+        <div class="comp-hub">
+          <div class="stage">
+            <div class="stage__view">
+              <canvas class="stage__canvas" aria-hidden="true"></canvas>
+              <div class="stage__labels">
+                <a href="#c1" class="stage__label" style="--c: var(--c1)"><b>01</b>Réaliser</a>
+                <a href="#c2" class="stage__label" style="--c: var(--c2)"><b>02</b>Optimiser</a>
+                <a href="#c3" class="stage__label" style="--c: var(--c3)"><b>03</b>Administrer</a>
+                <a href="#c4" class="stage__label" style="--c: var(--c4)"><b>04</b>Gérer</a>
+                <a href="#c5" class="stage__label" style="--c: var(--c5)"><b>05</b>Conduire</a>
+                <a href="#c6" class="stage__label" style="--c: var(--c6)"><b>06</b>Collaborer</a>
+              </div>
+            </div>
+            <p class="stage__hint" aria-hidden="true">Glisse pour tourner · clique sur une compétence</p>
           </div>
-          <div class="comp-index__group">
-            <p class="comp-index__label">Compétences du parcours C</p>
-            <a href="#c4" class="chip chip--c4">Gérer</a>
-            <a href="#c5" class="chip chip--c5">Conduire</a>
-            <a href="#c6" class="chip chip--c6">Collaborer</a>
+
+          <div class="comp-index">
+            <div class="comp-index__group">
+              <p class="comp-index__label">Compétences communes</p>
+              <a href="#c1" class="chip chip--c1">Réaliser</a>
+              <a href="#c2" class="chip chip--c2">Optimiser</a>
+              <a href="#c3" class="chip chip--c3">Administrer</a>
+            </div>
+            <div class="comp-index__group">
+              <p class="comp-index__label">Compétences du parcours C</p>
+              <a href="#c4" class="chip chip--c4">Gérer</a>
+              <a href="#c5" class="chip chip--c5">Conduire</a>
+              <a href="#c6" class="chip chip--c6">Collaborer</a>
+            </div>
+            <p class="comp-index__note">
+              Dans la figure 3D, le triangle du bas regroupe les compétences communes
+              et celui du haut les compétences du parcours C.
+            </p>
           </div>
         </div>
 
@@ -390,16 +438,16 @@
             et de vraies contraintes, m'a appris à écouter le besoin avant d'écrire la première ligne.
           </p>
           <p>
-            Passer du parcours A au parcours C en 3<sup>e</sup> année n'était pas prévu, mais c'est finalement
-            cohérent avec mon stage : j'y développais déjà des outils pour transformer des données brutes
-            en informations lisibles. Ce double profil, développement et données, est devenu une force.
+            Le parcours C correspond bien à ce qui m'intéresse : transformer des données brutes
+            en outils lisibles et utiles pour prendre des décisions.
           </p>
         </div>
         <div>
           <h2 class="section__title">Et après ?</h2>
           <p>
-            Je recherche une <strong>alternance pour ma 1<sup>re</sup> année de master</strong> à la rentrée 2027,
-            en développement web ou d'application, pour continuer à progresser en conditions réelles.
+            Je recherche un <strong>stage de 14 semaines à partir du 22 mars 2027</strong> en développement web
+            ou d'application, puis une <strong>alternance en master</strong> pour continuer à progresser
+            en conditions réelles.
           </p>
           <p>
             Le BUT m'a donné une base solide et polyvalente — développement, données, gestion de projet —
@@ -413,7 +461,7 @@
     <section id="contact" class="section">
       <div class="container contact">
         <h2 class="section__title">Me contacter</h2>
-        <p class="section__intro">Une question ou une offre d'alternance ? Écrivez-moi.</p>
+        <p class="section__intro">Une question, une offre de stage ou d'alternance ? Écrivez-moi.</p>
         <div class="contact__links">
           <a href="mailto:lebeul.ethan@gmail.com" class="btn btn--primary">lebeul.ethan@gmail.com</a>
           <a href="https://github.com/Ethan-Lebeul" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
@@ -426,10 +474,21 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="year">2026</span> Ethan Lebeul · Site réalisé en HTML/CSS, hébergé sur GitHub Pages</p>
+      <p>© <span id="year">2026</span> Ethan Lebeul · Site réalisé en HTML/CSS (animations en JavaScript, scènes 3D avec Three.js), hébergé sur GitHub Pages</p>
     </div>
   </footer>
 
+  <!-- Rail de navigation entre les compétences -->
+  <nav class="rail" aria-label="Aller à une compétence">
+    <a href="#c1" style="--c: var(--c1)"><span>Réaliser</span></a>
+    <a href="#c2" style="--c: var(--c2)"><span>Optimiser</span></a>
+    <a href="#c3" style="--c: var(--c3)"><span>Administrer</span></a>
+    <a href="#c4" style="--c: var(--c4)"><span>Gérer</span></a>
+    <a href="#c5" style="--c: var(--c5)"><span>Conduire</span></a>
+    <a href="#c6" style="--c: var(--c6)"><span>Collaborer</span></a>
+  </nav>
+
+  <script src="vendor/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
