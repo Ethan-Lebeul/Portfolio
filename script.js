@@ -25,7 +25,6 @@
   // Couleurs des 6 compétences (identiques aux variables --c1 … --c6 du CSS)
   const COLORS = ['#2b4c7e', '#6b4c9a', '#3d6b5a', '#a0572b', '#8a6d1f', '#9a3f55'];
   const WORDS = ['réaliser', 'optimiser', 'administrer', 'gérer', 'conduire', 'collaborer'];
-  const NAMES = ['Réaliser', 'Optimiser', 'Administrer', 'Gérer', 'Conduire', 'Collaborer'];
 
   function safe(name, fn, critical) {
     try { fn(); }
@@ -145,8 +144,6 @@
      --------------------------------------------------------- */
   safe('scroll', () => {
     const progress = $('.progress');
-    const runner = $('.runner');
-    let runTimer = 0, lastY = -1;
     const nav = $('.nav');
     const timeline = $('.timeline');
     const tlItems = $$('.timeline li');
@@ -166,15 +163,6 @@
       const max = document.documentElement.scrollHeight - vh;
 
       if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? clamp(y / max, 0, 1) : 0) + ')';
-      if (runner) {
-        runner.style.transform = 'translateX(' + ((max > 0 ? clamp(y / max, 0, 1) : 0) * (window.innerWidth - 26)).toFixed(1) + 'px)';
-        if (y !== lastY) {
-          runner.classList.add('is-running');
-          clearTimeout(runTimer);
-          runTimer = setTimeout(() => runner.classList.remove('is-running'), 160);
-        }
-        lastY = y;
-      }
       if (nav) nav.classList.toggle('is-scrolled', y > 8);
 
       // Lien actif dans le menu
@@ -203,8 +191,6 @@
         let current = -1;
         comps.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= vh * 0.4) current = i; });
         railLinks.forEach((a, i) => a.classList.toggle('is-active', i === current));
-        // Le dino prend la couleur de la compétence en cours de lecture
-        if (runner) runner.style.color = (current >= 0 && rail.classList.contains('is-visible')) ? COLORS[current] : '';
       }
     }
     function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
@@ -303,65 +289,6 @@
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
       if (/^c[1-6]$/.test(id)) flash(document.getElementById(id), 550);
-    });
-  });
-
-  /* ---------------------------------------------------------
-     Clins d'œil « explorateur » : notes à débloquer, dino à apprivoiser
-     (textes et dessins originaux)
-     --------------------------------------------------------- */
-  const HEX_ICON = '<svg class="hud__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">' +
-    '<polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/>' +
-    '<polygon points="12,8 16,10.3 16,13.7 12,16 8,13.7 8,10.3" fill="currentColor" stroke="none" opacity=".85"/></svg>';
-
-  function hudToast(small, strong, pips) {
-    const hud = $('.hud');
-    if (!hud) return;
-    while (hud.children.length >= 3) hud.firstChild.remove();
-    const el = document.createElement('div');
-    el.className = 'hud__toast';
-    el.innerHTML = HEX_ICON + '<div><small></small><strong></strong>' +
-      (pips ? '<div class="hud__pips">' + [0, 1, 2, 3, 4, 5].map(i => '<i' + (i < pips ? ' class="on"' : '') + '></i>').join('') + '</div>' : '') +
-      '</div>';
-    el.querySelector('small').textContent = small;
-    el.querySelector('strong').textContent = strong;
-    hud.appendChild(el);
-    setTimeout(() => el.remove(), 4900);
-  }
-
-  // Une note est débloquée quand on lit réellement la compétence (pas quand on la survole en scrollant vite)
-  safe('notes', () => {
-    if (!('IntersectionObserver' in window)) return;
-    const unlocked = new Set();
-    const timers = new Map();
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      const i = Number(e.target.id.slice(1)) - 1;
-      if (e.isIntersecting) {
-        if (unlocked.has(i) || timers.has(i)) return;
-        timers.set(i, setTimeout(() => {
-          timers.delete(i);
-          unlocked.add(i);
-          hudToast("Note d'explorateur " + unlocked.size + '/6', NAMES[i], unlocked.size);
-          if (unlocked.size === 6) setTimeout(() => hudToast("Carnet d'explorateur", 'Complet : 6/6 notes', 6), 1700);
-        }, 900));
-      } else if (timers.has(i)) {
-        clearTimeout(timers.get(i));
-        timers.delete(i);
-      }
-    }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
-    [1, 2, 3, 4, 5, 6].forEach(n => { const el = document.getElementById('c' + n); if (el) io.observe(el); });
-  });
-
-  safe('creature', () => {
-    const c = $('.creature');
-    if (!c) return;
-    let clicks = 0;
-    c.addEventListener('click', () => {
-      clicks++;
-      c.classList.add('is-tamed');
-      if (!reduced()) { c.classList.remove('is-wobble'); void c.offsetWidth; c.classList.add('is-wobble'); }
-      if (clicks === 1) hudToast('Apprivoisement terminé', 'Raptor · niveau 150', 0);
-      else hudToast('Fidélité 100 %', 'Bon dino !', 0);
     });
   });
 
@@ -602,20 +529,6 @@
       })));
       rig.add(core);
 
-      // Anneaux hexagonaux lumineux autour de la figure
-      const tekRings = [[1.95, 0.55, 0.16], [2.2, 0.3, -0.1]].map(([r, op], k) => {
-        const g = new THREE.Group();
-        g.rotation.x = Math.PI / 2;
-        const m = new THREE.Mesh(
-          new THREE.RingGeometry(r, r + 0.03, 6),
-          new THREE.MeshBasicMaterial({ color: 0x19a9bd, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false })
-        );
-        m.rotation.z = k * Math.PI / 6;
-        g.add(m);
-        rig.add(g);
-        return { mesh: m, speed: k === 0 ? 0.16 : -0.1 };
-      });
-
       // Poussière autour de la figure
       const N = 70;
       const pos = new Float32Array(N * 3);
@@ -702,7 +615,6 @@
           if (!still && !dragging && active < 0) rig.rotation.y += dt * 0.22 * (1 - Math.min(1, Math.abs(vy) * 60));
           core.rotation.y += dt * 0.8;
           core.rotation.x += dt * 0.35;
-          tekRings.forEach(t => { t.mesh.rotation.z += dt * t.speed; });
 
           // Survol des noeuds (rayon depuis le pointeur)
           if (pointerIn && !dragging) {
