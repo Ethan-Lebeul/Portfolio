@@ -27,6 +27,10 @@ Three.js est chargé en script classique, pas en module.
   pour aller à la compétence) + petit rail de navigation sur le côté
 - **Réalisations** : cartes qui s'inclinent en 3D, halo qui suit la souris, filtre animé
 - Barre de progression de lecture et lien actif dans le menu
+- **Clins d'œil « explorateur »** : en lisant chaque compétence, une « note d'explorateur » se
+  débloque (petite notification 1/6 … 6/6), un anneau hexagonal lumineux entoure la figure 3D,
+  un mini dino court le long de la barre de progression, et un autre se promène dans le footer
+  (clique dessus pour l'apprivoiser). Dessins et textes originaux, rien repris du jeu.
 
 ## Robustesse (important pour l'oral)
 
@@ -63,6 +67,11 @@ Three.js est chargé en script classique, pas en module.
 - Les traces STAR : ajoute d'autres SAÉ si tu veux étoffer une compétence
 - `assets/CV_Ethan_Lebeul.pdf` : remplace-le quand tu mets ton CV à jour
 - Le lien LinkedIn (commenté) dans la section Contact de `index.html`
+
+## Retirer les clins d'œil « explorateur »
+
+Supprime dans `index.html` les blocs `.runner`, `.footer__walk` et `.hud`
+(et le bloc CSS « Clins d'œil explorateur » dans `style.css`) : rien d'autre n'en dépend.
 
 ## Couper les effets 3D
 
